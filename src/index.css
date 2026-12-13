@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-emergency: #b3261e;
+  --color-emergency-dark: #8f1d17;
+  --color-primary: #1f5fbf;
+  --color-primary-dark: #184c99;
+  --color-success: #1b7f3b;
+  --color-warning: #8a5a00;
+  --color-ink: #0b2545;
+  --color-muted: #4a5d78;
+  --color-line: #d8e0ea;
+  --color-surface: #f4f7fb;
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --radius-card: 12px;
+  --shadow-card: 0 1px 2px rgb(11 37 69 / 0.08), 0 4px 16px rgb(11 37 69 / 0.07);
+}
+
+@layer base {
+  html {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* The map keeps its own stacking order, below dialogs and overlays. */
+.leaflet-container {
+  isolation: isolate;
+  background: #e6ecf3;
+  font-family: var(--font-sans);
+}
+.map-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgb(11 37 69 / 0.35);
+  color: #fff;
+  font-weight: 700;
+}
+.map-marker-ambulance {
+  background: var(--color-primary);
+}
+.map-marker-pickup {
+  background: var(--color-emergency);
+}
+.map-marker-hospital {
+  background: var(--color-success);
+}
+.map-marker-muted {
+  background: var(--color-muted);
+}
+dialog::backdrop {
+  background: rgb(11 37 69 / 0.55);
+}

@@ -1,0 +1,82 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { DispatcherShell } from './components/DispatcherShell';
+import { HospitalShell } from './components/HospitalShell';
+import { PhoneShell } from './components/PhoneShell';
+import { useT } from './i18n';
+import C01Welcome from './screens/caller/C01Welcome';
+import C02SignIn from './screens/caller/C02SignIn';
+import C03Home from './screens/caller/C03Home';
+import C04TypeLocation from './screens/caller/C04TypeLocation';
+import C05Countdown from './screens/caller/C05Countdown';
+import C06Tracking from './screens/caller/C06Tracking';
+import CallerProfile from './screens/caller/CallerProfile';
+import RequireCaller from './screens/caller/RequireCaller';
+import DemoMenu from './screens/DemoMenu';
+import F01Tracking from './screens/family/F01Tracking';
+import NotBuilt from './screens/NotBuilt';
+import { clockStep, useApp } from './store/store';
+import { useUi } from './store/ui';
+
+export default function App() {
+  const t = useT();
+  const lang = useUi((s) => s.lang);
+  const run = useApp((s) => s.run);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t('app.name');
+  }, [lang, t]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => run(clockStep), 1000);
+    return () => window.clearInterval(timer);
+  }, [run]);
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<DemoMenu />} />
+
+        <Route path="/caller/welcome" element={<C01Welcome />} />
+        <Route path="/caller/signin" element={<C02SignIn />} />
+        <Route element={<RequireCaller />}>
+          <Route path="/caller" element={<C03Home />} />
+          <Route path="/caller/request" element={<C04TypeLocation />} />
+          <Route path="/caller/countdown" element={<C05Countdown />} />
+          <Route path="/caller/track" element={<C06Tracking />} />
+          <Route path="/caller/profile" element={<CallerProfile />} />
+        </Route>
+
+        <Route path="/track/:token" element={<F01Tracking />} />
+
+        <Route
+          path="/driver/*"
+          element={
+            <PhoneShell title={t('menu.driver')} nav="driver">
+              <NotBuilt />
+            </PhoneShell>
+          }
+        />
+        <Route
+          path="/dispatcher/*"
+          element={
+            <DispatcherShell>
+              <NotBuilt />
+            </DispatcherShell>
+          }
+        />
+        <Route
+          path="/hospital/*"
+          element={
+            <HospitalShell name={t('hospital.city')}>
+              <NotBuilt />
+            </HospitalShell>
+          }
+        />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
