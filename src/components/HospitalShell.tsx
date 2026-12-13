@@ -1,4 +1,4 @@
-import { BedDouble, Siren } from 'lucide-react';
+import { BedDouble, LogOut, Siren } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useT } from '../i18n';
@@ -10,7 +10,9 @@ const TABS = [
   { to: '/hospital/beds', label: 'nav.beds', icon: BedDouble },
 ] as const;
 
-export function HospitalShell({ name, children }: { name: string; children: ReactNode }) {
+type Props = { name: string; onSignOut: () => void; children: ReactNode };
+
+export function HospitalShell({ name, onSignOut, children }: Props) {
   const t = useT();
   return (
     <div className="min-h-dvh bg-surface">
@@ -21,6 +23,10 @@ export function HospitalShell({ name, children }: { name: string; children: Reac
           </Link>
           <h1 className="flex-1 text-xl font-bold">{name}</h1>
           <LanguageSelect />
+          <button type="button" onClick={onSignOut} className="flex min-h-12 items-center gap-2 px-2 font-semibold text-muted">
+            <LogOut aria-hidden size={20} />
+            {t('profile.signOut')}
+          </button>
         </div>
         <nav className="mx-auto flex max-w-5xl gap-2 px-4">
           {TABS.map(({ to, label, icon: Icon }) => (

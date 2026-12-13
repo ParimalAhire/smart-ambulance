@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { DispatcherShell } from './components/DispatcherShell';
-import { HospitalShell } from './components/HospitalShell';
 import { useT } from './i18n';
 import C01Welcome from './screens/caller/C01Welcome';
 import C02SignIn from './screens/caller/C02SignIn';
@@ -12,13 +10,19 @@ import C06Tracking from './screens/caller/C06Tracking';
 import CallerProfile from './screens/caller/CallerProfile';
 import RequireCaller from './screens/caller/RequireCaller';
 import DemoMenu from './screens/DemoMenu';
+import DispatcherApp from './screens/dispatcher/DispatcherApp';
+import W01Command from './screens/dispatcher/W01Command';
+import W03Phone from './screens/dispatcher/W03Phone';
+import W04Logs from './screens/dispatcher/W04Logs';
+import H01Incoming from './screens/hospital/H01Incoming';
+import H02Beds from './screens/hospital/H02Beds';
+import HospitalApp from './screens/hospital/HospitalApp';
 import D01Availability from './screens/driver/D01Availability';
 import D03Trip from './screens/driver/D03Trip';
 import D04Patient from './screens/driver/D04Patient';
 import D05Hospital from './screens/driver/D05Hospital';
 import DriverApp from './screens/driver/DriverApp';
 import F01Tracking from './screens/family/F01Tracking';
-import NotBuilt from './screens/NotBuilt';
 import { clockStep, useApp } from './store/store';
 import { useUi } from './store/ui';
 
@@ -66,22 +70,16 @@ export default function App() {
           <Route path="patient" element={<D04Patient />} />
           <Route path="hospital" element={<D05Hospital />} />
         </Route>
-        <Route
-          path="/dispatcher/*"
-          element={
-            <DispatcherShell>
-              <NotBuilt />
-            </DispatcherShell>
-          }
-        />
-        <Route
-          path="/hospital/*"
-          element={
-            <HospitalShell name={t('hospital.city')}>
-              <NotBuilt />
-            </HospitalShell>
-          }
-        />
+        <Route path="/dispatcher" element={<DispatcherApp />}>
+          <Route index element={<W01Command />} />
+          <Route path="request/:id" element={<W01Command />} />
+          <Route path="phone" element={<W03Phone />} />
+          <Route path="logs" element={<W04Logs />} />
+        </Route>
+        <Route path="/hospital" element={<HospitalApp />}>
+          <Route index element={<H01Incoming />} />
+          <Route path="beds" element={<H02Beds />} />
+        </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

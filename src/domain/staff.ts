@@ -1,6 +1,6 @@
 // Staff sign-in, idle sign-out, access logging and hospital capacity.
 
-import { alertDispatcher, log, type Ctx } from './engine';
+import { log, type Ctx } from './engine';
 import { isEnded } from './states';
 import type { Actor, AppData, Facility, Sessions } from './types';
 
@@ -102,4 +102,3 @@ export function resolveAlert(data: AppData, ctx: Ctx, alertId: number, actor: Ac
   return log({ ...data, dispatcherAlerts }, ctx, actor, 'alert.handled', alert.requestId);
 }
 
-export { alertDispatcher };

@@ -9,11 +9,11 @@ import { formatPhone, useT, type MessageKey } from '../i18n';
 import { useApp } from '../store/store';
 import { useUi } from '../store/ui';
 
-const ROLES: { to: string; label: MessageKey; hint: MessageKey; icon: LucideIcon; ready: boolean }[] = [
-  { to: '/caller/welcome', label: 'menu.caller', hint: 'menu.callerHint', icon: Phone, ready: true },
-  { to: '/driver', label: 'menu.driver', hint: 'menu.driverHint', icon: Ambulance, ready: true },
-  { to: '/dispatcher', label: 'menu.dispatcher', hint: 'menu.dispatcherHint', icon: LayoutDashboard, ready: false },
-  { to: '/hospital', label: 'menu.hospital', hint: 'menu.hospitalHint', icon: Hospital, ready: false },
+const ROLES: { to: string; label: MessageKey; hint: MessageKey; icon: LucideIcon }[] = [
+  { to: '/caller/welcome', label: 'menu.caller', hint: 'menu.callerHint', icon: Phone },
+  { to: '/driver', label: 'menu.driver', hint: 'menu.driverHint', icon: Ambulance },
+  { to: '/dispatcher', label: 'menu.dispatcher', hint: 'menu.dispatcherHint', icon: LayoutDashboard },
+  { to: '/hospital', label: 'menu.hospital', hint: 'menu.hospitalHint', icon: Hospital },
 ];
 
 export default function DemoMenu() {
@@ -42,7 +42,7 @@ export default function DemoMenu() {
       <section>
         <h2 className="mb-2 text-xl font-bold">{t('menu.roles')}</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
-          {ROLES.map(({ to, label, hint, icon: Icon, ready }) => (
+          {ROLES.map(({ to, label, hint, icon: Icon }) => (
             <li key={to}>
               <Link
                 to={to}
@@ -51,7 +51,7 @@ export default function DemoMenu() {
                 <Icon aria-hidden size={28} className="shrink-0 text-primary" />
                 <span>
                   <span className="block text-xl font-semibold">{t(label)}</span>
-                  <span className="block text-muted">{t(ready ? hint : 'menu.notReady')}</span>
+                  <span className="block text-muted">{t(hint)}</span>
                 </span>
               </Link>
             </li>

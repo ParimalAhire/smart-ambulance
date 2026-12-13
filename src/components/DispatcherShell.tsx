@@ -1,4 +1,4 @@
-import { LayoutDashboard, PhoneCall, ScrollText } from 'lucide-react';
+import { LayoutDashboard, LogOut, PhoneCall, ScrollText } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useT } from '../i18n';
@@ -11,7 +11,7 @@ const RAIL = [
   { to: '/dispatcher/logs', label: 'nav.logs', icon: ScrollText },
 ] as const;
 
-export function DispatcherShell({ children }: { children: ReactNode }) {
+export function DispatcherShell({ children, onSignOut }: { children: ReactNode; onSignOut: () => void }) {
   const t = useT();
   return (
     <div className="flex h-dvh bg-surface">
@@ -34,7 +34,11 @@ export function DispatcherShell({ children }: { children: ReactNode }) {
             {t(label)}
           </NavLink>
         ))}
-        <div className="mt-auto [&>select]:w-full">
+        <div className="mt-auto flex flex-col gap-1 [&>select]:w-full">
+          <button type="button" onClick={onSignOut} className="flex min-h-14 flex-col items-center justify-center gap-1 text-center text-sm font-semibold text-muted">
+            <LogOut aria-hidden size={22} />
+            {t('profile.signOut')}
+          </button>
           <LanguageSelect />
         </div>
       </nav>
