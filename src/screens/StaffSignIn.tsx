@@ -25,38 +25,41 @@ export default function StaffSignIn({ role }: { role: StaffMember['role'] }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col justify-center gap-4 p-4">
-      <header className="flex items-center gap-3">
-        <Link to="/" aria-label={t('common.demoMenu')}>
-          <AmbulanceMark size={48} />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-muted">{t(`menu.${role}`)}</p>
-          <h1 className="text-2xl font-bold">{t('auth.signIn')}</h1>
-        </div>
-        <LanguageSelect />
-      </header>
-      <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-card bg-white p-4 shadow-card">
-        <Field
-          label={t('auth.phone')}
-          type="tel"
-          inputMode="numeric"
-          autoComplete="username"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
-        <Field
-          label={t('auth.password')}
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={failed ? t('auth.errStaff') : undefined}
-        />
-        <Button type="submit" size="lg">
-          {t('auth.signIn')}
-        </Button>
-      </form>
+    <main className="flex min-h-dvh w-full items-center justify-center bg-surface px-4 py-6">
+      <div className="flex w-full max-w-md flex-col gap-5">
+        <header className="flex items-center gap-3">
+          <Link to="/" aria-label={t('common.demoMenu')} className="rounded-xl">
+            <AmbulanceMark size={46} />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-muted">{t(`menu.${role}`)}</p>
+            <h1 className="text-2xl font-bold text-ink">{t('auth.signIn')}</h1>
+          </div>
+          <LanguageSelect />
+        </header>
+
+        <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-5 shadow-card sm:p-6">
+          <Field
+            label={t('auth.phone')}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="username"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+          <Field
+            label={t('auth.password')}
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={failed ? t('auth.errStaff') : undefined}
+          />
+          <Button type="submit" size="lg" className="mt-1">
+            {t('auth.signIn')}
+          </Button>
+        </form>
+      </div>
     </main>
   );
 }

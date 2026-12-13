@@ -48,38 +48,40 @@ export default function C05Countdown() {
   const offline = seconds === 0 && !online;
 
   return (
-    <div className="phone bg-white px-4">
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-        <h1 className="text-2xl font-bold">{t('countdown.title')}</h1>
-        <p className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-xl font-semibold">
-          <Icon aria-hidden />
-          {t(`type.${draft.type}`)}
-        </p>
-        {offline ? (
-          <Banner tone="offline">{t('offline.message')}</Banner>
-        ) : (
-          <>
-            <CountdownRing remaining={seconds} total={total} />
-            <p role="status" aria-live="assertive" className="text-xl font-semibold">
-              {t('countdown.sending', { n: Math.max(1, seconds) })}
-            </p>
-          </>
-        )}
-      </div>
-      <div className="flex flex-col gap-2 pb-6">
-        {offline && <CallButton variant="danger" size="lg" />}
-        <Button
-          variant="dangerOutline"
-          size="lg"
-          icon={<X aria-hidden />}
-          onClick={() => {
-            navigator.vibrate?.(0);
-            navigate('/caller', { replace: true });
-            setDraft(null);
-          }}
-        >
-          {t('countdown.cancel')}
-        </Button>
+    <div className="app-shell bg-white px-4 py-6">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between gap-6">
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+          <h1 className="text-2xl font-bold text-ink sm:text-[28px]">{t('countdown.title')}</h1>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-lg font-semibold text-ink">
+            <Icon aria-hidden size={22} className="text-emergency" />
+            <span>{t(`type.${draft.type}`)}</span>
+          </p>
+          {offline ? (
+            <Banner tone="offline">{t('offline.message')}</Banner>
+          ) : (
+            <>
+              <CountdownRing remaining={seconds} total={total} />
+              <p role="status" aria-live="assertive" className="text-xl font-semibold text-ink">
+                {t('countdown.sending', { n: Math.max(1, seconds) })}
+              </p>
+            </>
+          )}
+        </div>
+        <div className="flex flex-col gap-2.5 pb-[env(safe-area-inset-bottom)]">
+          {offline && <CallButton variant="danger" size="lg" />}
+          <Button
+            variant="dangerOutline"
+            size="lg"
+            icon={<X aria-hidden size={20} />}
+            onClick={() => {
+              navigator.vibrate?.(0);
+              navigate('/caller', { replace: true });
+              setDraft(null);
+            }}
+          >
+            {t('countdown.cancel')}
+          </Button>
+        </div>
       </div>
     </div>
   );

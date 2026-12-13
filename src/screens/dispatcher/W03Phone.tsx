@@ -1,5 +1,7 @@
+import { MapPin } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { Field } from '../../components/Field';
@@ -39,9 +41,9 @@ export default function W03Phone() {
   }
 
   return (
-    <form onSubmit={create} noValidate className="grid h-full grid-cols-1 gap-4 p-4 md:grid-cols-[24rem_minmax(0,1fr)]">
-      <div className="flex flex-col gap-4 rounded-card bg-white p-4 shadow-card">
-        <h1 className="text-2xl font-bold">{t('phone.title')}</h1>
+    <form onSubmit={create} noValidate className="grid h-full grid-cols-1 gap-4 p-4 md:grid-cols-[24rem_minmax(0,1fr)] lg:p-6">
+      <div className="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-4 shadow-card sm:p-5">
+        <h1 className="text-xl font-bold text-ink sm:text-2xl">{t('phone.title')}</h1>
         <Field
           label={t('phone.number')}
           type="tel"
@@ -51,7 +53,7 @@ export default function W03Phone() {
           error={tried && !isPhone(number) ? t('auth.errPhone') : undefined}
         />
         <fieldset>
-          <legend className="mb-1 font-semibold">{t('phone.type')}</legend>
+          <legend className="mb-1.5 text-sm font-semibold text-ink">{t('phone.type')}</legend>
           <div className="grid grid-cols-2 gap-2">
             {EMERGENCY_TYPES.map((option) => {
               const Icon = TYPE_ICONS[option];
@@ -59,7 +61,7 @@ export default function W03Phone() {
                 <Chip
                   key={option}
                   selected={type === option}
-                  icon={<Icon aria-hidden size={22} className="shrink-0" />}
+                  icon={<Icon aria-hidden size={20} className="shrink-0" />}
                   className={option === 'other' ? 'col-span-2 justify-center' : ''}
                   onClick={() => setType(option)}
                 >
@@ -69,19 +71,19 @@ export default function W03Phone() {
             })}
           </div>
         </fieldset>
-        {tried && !location && (
-          <p role="alert" className="font-semibold text-emergency">
-            {t('phone.errPin')}
-          </p>
-        )}
+        {tried && !location && <Banner tone="error">{t('phone.errPin')}</Banner>}
         <Button type="submit" size="lg" className="mt-auto">
           {t('phone.create')}
         </Button>
       </div>
-      <div className="flex min-h-96 flex-col gap-2">
-        <p className="font-semibold">{t('phone.where')}</p>
+
+      <div className="flex min-h-72 flex-col gap-2 md:min-h-0">
+        <p className="flex items-center gap-2 rounded-[10px] border border-line bg-white px-3 py-2 text-sm font-semibold text-ink">
+          <MapPin aria-hidden size={18} className="shrink-0 text-primary" />
+          <span>{t('phone.where')}</span>
+        </p>
         <MapView
-          className="flex-1 overflow-hidden rounded-card shadow-card"
+          className="min-h-64 flex-1 overflow-hidden rounded-[14px] border border-line bg-white shadow-card"
           zoom={14}
           markers={location ? [{ id: 'pin', kind: 'pickup', position: location, label: t('map.pickup'), draggable: true }] : []}
           onPick={setLocation}

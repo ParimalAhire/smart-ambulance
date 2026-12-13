@@ -7,19 +7,26 @@ export function OtpInput({ value, onChange, label, invalid }: Props) {
   const [focused, setFocused] = useState(false);
   return (
     <label className="block">
-      <span className="mb-2 block font-semibold">{label}</span>
+      <span className="mb-2 block text-sm font-semibold text-ink">{label}</span>
       <span className="relative grid grid-cols-6 gap-2">
-        {Array.from({ length: 6 }, (_, i) => (
-          <span
-            key={i}
-            aria-hidden
-            className={`grid h-14 place-items-center rounded-card border-2 bg-white text-2xl font-bold ${
-              invalid ? 'border-emergency' : 'border-line'
-            } ${focused && i === Math.min(value.length, 5) ? 'ring-3 ring-primary' : ''}`}
-          >
-            {value[i] ?? ''}
-          </span>
-        ))}
+        {Array.from({ length: 6 }, (_, i) => {
+          const active = focused && i === Math.min(value.length, 5);
+          return (
+            <span
+              key={i}
+              aria-hidden
+              className={`grid h-14 place-items-center rounded-[10px] bg-white text-2xl font-bold tabular-nums transition-colors ${
+                invalid
+                  ? 'border-2 border-emergency'
+                  : active
+                    ? 'border-2 border-primary bg-primary-container/30 ring-3 ring-primary/20'
+                    : 'border border-line'
+              }`}
+            >
+              {value[i] ?? ''}
+            </span>
+          );
+        })}
         <input
           autoFocus
           value={value}

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Clock, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
@@ -6,8 +6,8 @@ import { Button, buttonClass } from '../../components/Button';
 import { CallButton } from '../../components/CallButton';
 import { MapView, type Marker } from '../../components/MapView';
 import { PhoneShell } from '../../components/PhoneShell';
+import { locationFreshness, stepIndex } from '../../components/status';
 import { StatusBadge } from '../../components/StatusBadge';
-import { stepIndex } from '../../components/status';
 import { StatusStepper } from '../../components/StatusStepper';
 import { cancelRequest, findAmbulance } from '../../domain/engine';
 import { legEtaMinutes, legPosition, travelSeconds } from '../../domain/geo';
@@ -59,9 +59,9 @@ export default function C06Tracking() {
           </>
         }
       >
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
           {request && <StatusBadge status={request.status} />}
-          <p className="text-xl font-semibold">{t(outcome ?? 'track.empty')}</p>
+          <p className="text-xl font-semibold text-ink">{t(outcome ?? 'track.empty')}</p>
         </div>
       </PhoneShell>
     );
@@ -73,6 +73,7 @@ export default function C06Tracking() {
   const assigned = ambulance && !['requested', 'offered'].includes(request.status) ? ambulance : undefined;
   const position = assigned && (request.leg ? legPosition(request.leg, now) : assigned.position);
   const toHospital = request.status === 'going_to_hospital' && !!hospital;
+  const freshness = assigned ? locationFreshness(t, assigned, now) : null;
 
   let eta: number | null = null;
   if (request.leg) eta = legEtaMinutes(request.leg, now);
@@ -94,94 +95,114 @@ export default function C06Tracking() {
     data.dispatcherAlerts.some((a) => a.requestId === request.id && a.kind === kind && !a.resolved);
   const busy = alerted('no_ambulance');
 
+  const statusAndEta = (
+    <div className="flex flex-col items-center gap-2 text-center">
+      <StatusBadge status={request.status} />
+      {request.status === 'reached_patient' ? (
+        <p className="text-2xl font-bold text-ink">{t('track.arrived')}</p>
+      ) : eta !== null ? (
+        <p>
+          {eta > 0 ? (
+            <>
+              <span className="block text-sm text-muted">{t(toHospital ? 'track.etaHospital' : 'track.eta')}</span>
+              <span className="text-4xl font-bold tabular-nums text-ink sm:text-[42px]">{t('common.min', { n: eta })}</span>
+            </>
+          ) : (
+            <span className="text-2xl font-bold text-ink">{t('track.arriving')}</span>
+          )}
+        </p>
+      ) : null}
+      {toHospital && <p className="text-base font-semibold text-ink sm:text-lg">{t(hospital.nameKey)}</p>}
+    </div>
+  );
+
   return (
     <PhoneShell title={t('track.title')} nav="caller">
-      <div className="relative h-[34%] min-h-44 shrink-0 short:h-36 short:min-h-36">
-        <MapView className="h-full" topInset={84} markers={markers} route={position ? [position, destination] : undefined} />
-        {/* The notification sits over the map, so the sheet keeps its place. */}
-        {assigned && notice && notice.id > seenNotice && (
-          <div
-            role="status"
-            className={`absolute inset-x-2 top-2 z-[600] flex items-center gap-2 rounded-card border-l-4 bg-white py-1 pr-1 pl-3 shadow-card ${
-              notice.kind === 'changed' ? 'border-warning' : 'border-primary'
-            }`}
-          >
-            <p className="min-w-0 flex-1 py-1 leading-snug font-semibold">
-              {t(notice.kind === 'changed' ? 'track.changed' : 'track.accepted')}
-            </p>
-            <button
-              type="button"
-              aria-label={t(notice.kind === 'changed' ? 'track.viewEta' : 'common.ok')}
-              onClick={() => setSeenNotice(notice.id)}
-              className="grid size-12 shrink-0 place-items-center rounded-full text-muted"
-            >
-              <X aria-hidden />
-            </button>
-          </div>
-        )}
-      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-6 md:p-6">
+        <div className="flex flex-col gap-3 md:order-2">
+          <div className="rounded-[14px] border border-line bg-white px-4 py-3 shadow-card md:hidden">{statusAndEta}</div>
 
-      <div className="relative flex flex-1 flex-col gap-3 rounded-t-2xl bg-white px-4 py-3 shadow-card short:gap-2 short:py-2">
-        {!online && (
-          <Banner tone="offline" action={<CallButton />}>
-            {t('offline.message')}
-          </Banner>
-        )}
-        {alerted('cancel_after_pickup') && (
-          <Banner tone="error" action={<CallButton />}>
-            {t('track.cancelRefused')}
-          </Banner>
-        )}
-        {busy && (
-          <Banner tone="warning" action={<CallButton />}>
-            {t('track.busy')}
-          </Banner>
-        )}
-        {!busy && request.ambulanceChanged && !assigned && <Banner tone="warning">{t('track.changedFinding')}</Banner>}
-        <div className="self-center">
-          <StatusBadge status={request.status} />
+          <div className="relative h-48 shrink-0 overflow-hidden rounded-[14px] border border-line bg-white shadow-card short:h-40 md:h-full md:min-h-[440px]">
+            <MapView className="h-full" topInset={76} markers={markers} route={position ? [position, destination] : undefined} />
+            {assigned && notice && notice.id > seenNotice && (
+              <div
+                role="status"
+                className={`absolute inset-x-2 top-2 z-[600] flex items-center gap-2 rounded-[12px] border border-line border-l-4 bg-white py-1.5 pr-1.5 pl-3 shadow-card ${
+                  notice.kind === 'changed' ? 'border-l-warning' : 'border-l-primary'
+                }`}
+              >
+                <p className="min-w-0 flex-1 text-sm leading-snug font-semibold text-ink">
+                  {t(notice.kind === 'changed' ? 'track.changed' : 'track.accepted')}
+                </p>
+                <button
+                  type="button"
+                  aria-label={t(notice.kind === 'changed' ? 'track.viewEta' : 'common.ok')}
+                  onClick={() => setSeenNotice(notice.id)}
+                  className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface"
+                >
+                  <X aria-hidden size={18} />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {request.status === 'reached_patient' ? (
-          <p className="text-center text-2xl font-bold">{t('track.arrived')}</p>
-        ) : eta !== null ? (
-          <p className="text-center short:flex short:items-baseline short:justify-center short:gap-2">
-            {eta > 0 ? (
-              <>
-                <span className="block text-muted">{t(toHospital ? 'track.etaHospital' : 'track.eta')}</span>
-                <span className="text-4xl font-bold tabular-nums">{t('common.min', { n: eta })}</span>
-              </>
-            ) : (
-              <span className="text-2xl font-bold">{t('track.arriving')}</span>
-            )}
-          </p>
-        ) : null}
+        <div className="flex flex-1 flex-col gap-3 md:order-1 md:rounded-[14px] md:border md:border-line md:bg-white md:p-5 md:shadow-card">
+          {!online && (
+            <Banner tone="offline" action={<CallButton />}>
+              {t('offline.message')}
+            </Banner>
+          )}
+          {alerted('cancel_after_pickup') && (
+            <Banner tone="error" action={<CallButton />}>
+              {t('track.cancelRefused')}
+            </Banner>
+          )}
+          {busy && (
+            <Banner tone="warning" action={<CallButton />}>
+              {t('track.busy')}
+            </Banner>
+          )}
+          {!busy && request.ambulanceChanged && !assigned && <Banner tone="warning">{t('track.changedFinding')}</Banner>}
 
-        {toHospital && <p className="text-center text-xl font-semibold">{t(hospital.nameKey)}</p>}
+          <div className="hidden rounded-[12px] border border-line bg-surface p-4 md:block">{statusAndEta}</div>
 
-        {assigned && (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-card bg-surface px-3 py-2 short:py-0.5">
-              <p>
-                <span className="block text-sm text-muted">{t('track.vehicle')}</span>
-                <span className="text-xl font-bold whitespace-nowrap">{assigned.vehicle}</span>
-              </p>
-              <p>
-                <span className="block text-sm text-muted">{t('track.driver')}</span>
-                <span className="text-xl font-semibold">{t(assigned.driverKey)}</span>
-              </p>
+          {assigned && (
+            <div className="flex flex-col gap-3 rounded-[14px] border border-line bg-white p-3.5 shadow-card md:bg-surface md:shadow-none">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <div>
+                  <span className="block text-xs font-semibold text-muted">{t('track.vehicle')}</span>
+                  <span className="text-lg font-bold whitespace-nowrap text-ink">{assigned.vehicle}</span>
+                </div>
+                <div>
+                  <span className="block text-xs font-semibold text-muted">{t('track.driver')}</span>
+                  <span className="text-lg font-semibold text-ink">{t(assigned.driverKey)}</span>
+                </div>
+              </div>
+              {freshness && (
+                <p className={`flex items-center gap-1.5 text-sm ${freshness.old ? 'font-semibold text-warning' : 'text-muted'}`}>
+                  <Clock aria-hidden size={15} className="shrink-0" />
+                  <span>{freshness.text}</span>
+                </p>
+              )}
+              <CallButton phone={assigned.driverPhone} label={t('track.callDriver')} variant="primary" />
             </div>
-            <CallButton phone={assigned.driverPhone} label={t('track.callDriver')} variant="primary" />
-          </>
-        )}
+          )}
 
-        <StatusStepper current={stepIndex(request.status)} />
+          <div className="rounded-[14px] border border-line bg-white p-3.5 shadow-card md:bg-surface md:shadow-none">
+            <StatusStepper current={stepIndex(request.status)} />
+          </div>
 
-        {isBeforePickup(request.status) && (
-          <Button variant="dangerOutline" className="mt-auto shrink-0" onClick={() => setConfirming(true)}>
-            {t('track.cancel')}
-          </Button>
-        )}
+          <div className="mt-auto flex flex-col gap-2 pt-1">
+            {!assigned && <CallButton />}
+            {assigned && <CallButton variant="secondary" />}
+            {isBeforePickup(request.status) && (
+              <Button variant="dangerOutline" onClick={() => setConfirming(true)}>
+                {t('track.cancel')}
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
 
       {confirming && (

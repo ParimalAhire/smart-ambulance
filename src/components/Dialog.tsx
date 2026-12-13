@@ -20,13 +20,13 @@ export function Dialog({ title, body, onDismiss, children }: Props) {
         event.preventDefault();
         onDismiss();
       }}
-      className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-card bg-white p-5 text-ink shadow-card"
+      className="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-[16px] border border-line bg-white p-5 text-ink shadow-card sm:p-6"
     >
-      <h2 id={titleId} className="text-xl font-bold">
+      <h2 id={titleId} className="text-xl font-bold text-ink">
         {title}
       </h2>
-      <p className="mt-2 text-muted">{body}</p>
-      <div className="mt-5 flex flex-col gap-2">{children}</div>
+      <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{body}</p>
+      <div className="mt-5 flex flex-col gap-2.5">{children}</div>
     </dialog>
   );
 }

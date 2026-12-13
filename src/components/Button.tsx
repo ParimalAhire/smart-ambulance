@@ -1,25 +1,30 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type Variant = 'primary' | 'danger' | 'dangerOutline' | 'secondary' | 'link';
+export type ButtonVariant = 'primary' | 'danger' | 'dangerOutline' | 'secondary' | 'success' | 'link';
 
-const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-primary text-white hover:bg-primary-dark',
-  danger: 'bg-emergency text-white hover:bg-emergency-dark',
-  dangerOutline: 'border-2 border-emergency bg-white text-emergency hover:bg-emergency/5',
-  secondary: 'border-2 border-line bg-white text-ink hover:border-primary',
-  link: 'text-primary underline underline-offset-4',
+const VARIANTS: Record<ButtonVariant, string> = {
+  primary: 'bg-primary text-white shadow-card hover:bg-primary-dark',
+  danger: 'bg-emergency text-white shadow-card hover:bg-emergency-dark',
+  dangerOutline: 'border border-emergency bg-white text-emergency hover:bg-emergency/5',
+  secondary: 'border border-line bg-white text-ink shadow-xs hover:border-primary hover:bg-surface',
+  success: 'bg-success text-white shadow-card hover:opacity-95',
+  link: 'text-primary underline underline-offset-4 hover:text-primary-dark',
 };
 
-export function buttonClass(variant: Variant = 'primary', size: 'md' | 'lg' = 'md') {
+export function buttonClass(variant: ButtonVariant = 'primary', size: 'md' | 'lg' = 'md') {
   return [
-    'inline-flex w-full items-center justify-center gap-2 rounded-card px-4 text-center font-semibold',
+    'inline-flex w-full items-center justify-center gap-2 rounded-[10px] px-4 text-center font-semibold transition-colors',
     'disabled:opacity-45',
-    size === 'lg' ? 'min-h-16 text-xl' : 'min-h-12 text-base',
+    size === 'lg' ? 'min-h-14 text-lg' : 'min-h-12 text-base',
     VARIANTS[variant],
   ].join(' ');
 }
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'md' | 'lg'; icon?: ReactNode };
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  size?: 'md' | 'lg';
+  icon?: ReactNode;
+};
 
 export function Button({ variant, size, icon, children, className = '', type = 'button', ...rest }: Props) {
   return (

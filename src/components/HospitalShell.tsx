@@ -17,36 +17,42 @@ export function HospitalShell({ name, onSignOut, children }: Props) {
   return (
     <div className="min-h-dvh bg-surface">
       <header className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-          <Link to="/" aria-label={t('common.demoMenu')}>
-            <AmbulanceMark />
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2.5 px-4 py-3 sm:px-6">
+          <Link to="/" aria-label={t('common.demoMenu')} className="rounded-xl">
+            <AmbulanceMark size={40} />
           </Link>
-          <h1 className="flex-1 text-xl font-bold">{name}</h1>
-          <LanguageSelect />
-          <button type="button" onClick={onSignOut} className="flex min-h-12 items-center gap-2 px-2 font-semibold text-muted">
-            <LogOut aria-hidden size={20} />
-            {t('profile.signOut')}
-          </button>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-bold text-ink sm:text-xl">{name}</h1>
+          <div className="flex items-center gap-2">
+            <LanguageSelect />
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-line bg-white px-3 text-sm font-semibold text-muted hover:border-primary/50 hover:text-ink"
+            >
+              <LogOut aria-hidden size={18} />
+              <span className="hidden sm:inline">{t('profile.signOut')}</span>
+            </button>
+          </div>
         </div>
-        <nav className="mx-auto flex max-w-5xl gap-2 px-4">
+        <nav aria-label={name} className="mx-auto flex max-w-7xl gap-2 px-4 sm:px-6">
           {TABS.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               end
               className={({ isActive }) =>
-                `flex min-h-12 items-center gap-2 border-b-4 px-3 font-semibold ${
-                  isActive ? 'border-primary text-primary-dark' : 'border-transparent text-muted'
+                `flex min-h-12 items-center gap-2 border-b-3 px-3 text-sm font-semibold transition-colors sm:text-base ${
+                  isActive ? 'border-primary text-primary-dark' : 'border-transparent text-muted hover:text-ink'
                 }`
               }
             >
-              <Icon aria-hidden size={20} />
-              {t(label)}
+              <Icon aria-hidden size={18} className="shrink-0" />
+              <span>{t(label)}</span>
             </NavLink>
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-5xl p-4">{children}</main>
+      <main className="mx-auto max-w-7xl p-4 sm:p-6">{children}</main>
     </div>
   );
 }

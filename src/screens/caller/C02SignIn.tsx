@@ -1,3 +1,4 @@
+import { AlertCircle } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/Button';
@@ -69,87 +70,92 @@ export default function C02SignIn() {
 
   return (
     <PhoneShell title={t(mode === 'signIn' ? 'auth.signIn' : 'auth.register')} back="/caller/welcome">
-      <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-4 p-4">
-        {sentAt === null ? (
-          <>
-            <div className="grid shrink-0 grid-cols-2 rounded-card border-2 border-line bg-white p-1">
-              {(['signIn', 'register'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => {
-                    setMode(m);
-                    setErrors({});
-                  }}
-                  className={`min-h-12 rounded-lg font-semibold ${mode === m ? 'bg-primary text-white' : 'text-muted'}`}
-                >
-                  {t(m === 'signIn' ? 'auth.signIn' : 'auth.register')}
-                </button>
-              ))}
-            </div>
-            {mode === 'register' && (
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center p-4 sm:py-8">
+        <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-4 rounded-[14px] border border-line bg-white p-4 shadow-card sm:flex-none sm:p-6">
+          {sentAt === null ? (
+            <>
+              <div className="grid shrink-0 grid-cols-2 rounded-[10px] border border-line bg-surface p-1">
+                {(['signIn', 'register'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => {
+                      setMode(m);
+                      setErrors({});
+                    }}
+                    className={`min-h-11 rounded-[8px] px-3 text-sm font-semibold transition-colors sm:text-base ${
+                      mode === m ? 'bg-primary text-white shadow-xs' : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    {t(m === 'signIn' ? 'auth.signIn' : 'auth.register')}
+                  </button>
+                ))}
+              </div>
+              {mode === 'register' && (
+                <Field
+                  label={t('auth.name')}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="name"
+                  error={error(errors.name)}
+                />
+              )}
               <Field
-                label={t('auth.name')}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="name"
-                error={error(errors.name)}
-              />
-            )}
-            <Field
-              label={t('auth.phone')}
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              type="tel"
-              inputMode="numeric"
-              autoComplete="tel"
-              error={error(errors.phone)}
-            />
-            {mode === 'register' && (
-              <Field
-                label={t('auth.emergency')}
-                hint={t('auth.emergencyHint')}
-                value={emergency}
-                onChange={(e) => setEmergency(e.target.value)}
+                label={t('auth.phone')}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
                 type="tel"
                 inputMode="numeric"
-                error={error(errors.emergency)}
+                autoComplete="tel"
+                error={error(errors.phone)}
               />
-            )}
-          </>
-        ) : (
-          <>
-            <p className="text-muted">{t('auth.codeSent', { phone: formatPhone(number) })}</p>
-            <OtpInput label={t('auth.code')} value={code} onChange={setCode} invalid={!!errors.code} />
-            {errors.code && (
-              <p role="alert" className="font-semibold text-emergency">
-                {t(errors.code)}
-              </p>
-            )}
-            <div className="flex flex-col items-center">
-              <Button variant="link" onClick={sendCode}>
-                {t('auth.newCode')}
-              </Button>
-              <Button
-                variant="link"
-                onClick={() => {
-                  setSentAt(null);
-                  setErrors({});
-                }}
-              >
-                {t('auth.changeNumber')}
-              </Button>
-            </div>
-          </>
-        )}
-        <div className="mt-auto flex shrink-0 flex-col gap-2">
-          <Button type="submit" size="lg" disabled={sentAt !== null && code.length < 6}>
-            {t(sentAt === null ? 'auth.sendCode' : 'auth.verify')}
-          </Button>
-          <CallButton />
-        </div>
-      </form>
+              {mode === 'register' && (
+                <Field
+                  label={t('auth.emergency')}
+                  hint={t('auth.emergencyHint')}
+                  value={emergency}
+                  onChange={(e) => setEmergency(e.target.value)}
+                  type="tel"
+                  inputMode="numeric"
+                  error={error(errors.emergency)}
+                />
+              )}
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-muted sm:text-base">{t('auth.codeSent', { phone: formatPhone(number) })}</p>
+              <OtpInput label={t('auth.code')} value={code} onChange={setCode} invalid={!!errors.code} />
+              {errors.code && (
+                <p role="alert" className="flex items-start gap-1.5 text-sm font-semibold text-emergency">
+                  <AlertCircle aria-hidden size={16} className="mt-0.5 shrink-0" />
+                  <span>{t(errors.code)}</span>
+                </p>
+              )}
+              <div className="flex flex-col items-center gap-1">
+                <Button variant="link" onClick={sendCode}>
+                  {t('auth.newCode')}
+                </Button>
+                <Button
+                  variant="link"
+                  onClick={() => {
+                    setSentAt(null);
+                    setErrors({});
+                  }}
+                >
+                  {t('auth.changeNumber')}
+                </Button>
+              </div>
+            </>
+          )}
+          <div className="mt-auto flex shrink-0 flex-col gap-2.5 pt-2">
+            <Button type="submit" size="lg" disabled={sentAt !== null && code.length < 6}>
+              {t(sentAt === null ? 'auth.sendCode' : 'auth.verify')}
+            </Button>
+            <CallButton />
+          </div>
+        </form>
+      </div>
     </PhoneShell>
   );
 }

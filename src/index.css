@@ -6,25 +6,32 @@
 @theme {
   --color-emergency: #b3261e;
   --color-emergency-dark: #8f1d17;
-  --color-primary: #1f5fbf;
-  --color-primary-dark: #184c99;
-  --color-success: #1b7f3b;
-  --color-warning: #8a5a00;
-  --color-ink: #0b2545;
-  --color-muted: #4a5d78;
-  --color-line: #d8e0ea;
-  --color-surface: #f4f7fb;
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-container: #ccfbf1;
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-info: #1d4ed8;
+  --color-neutral: #64748b;
+  --color-ink: #102a2a;
+  --color-muted: #526565;
+  --color-line: #d5e2df;
+  --color-surface: #f6faf9;
   --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --radius-card: 12px;
-  --shadow-card: 0 1px 2px rgb(11 37 69 / 0.08), 0 4px 16px rgb(11 37 69 / 0.07);
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --shadow-card: 0 1px 2px rgb(16 42 42 / 0.06), 0 3px 8px rgb(16 42 42 / 0.04);
 }
 
 @layer base {
-  html {
+  html,
+  body {
     background: var(--color-surface);
     color: var(--color-ink);
     font-size: 16px;
     line-height: 1.5;
+    overflow-x: hidden;
   }
   button {
     cursor: pointer;
@@ -38,23 +45,33 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* The map keeps its own stacking order, below dialogs and overlays. */
 .leaflet-container {
   isolation: isolate;
-  background: #e6ecf3;
+  background: #e6efed;
   font-family: var(--font-sans);
 }
 .map-marker {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgb(11 37 69 / 0.35);
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgb(16 42 42 / 0.3);
   color: #fff;
   font-weight: 700;
 }
 .map-marker-ambulance {
-  background: var(--color-primary);
+  background: var(--color-info);
 }
 .map-marker-pickup {
   background: var(--color-emergency);
@@ -63,35 +80,25 @@
   background: var(--color-success);
 }
 .map-marker-muted {
-  background: var(--color-muted);
+  background: var(--color-neutral);
 }
 dialog::backdrop {
-  background: rgb(11 37 69 / 0.55);
+  background: rgb(16 42 42 / 0.5);
 }
 
-/* Phone screens fill a real phone. On a larger screen they sit in a phone-shaped frame. */
+/* Mobile-first full-viewport shell that expands adaptively on tablet and desktop. */
 @layer components {
-  .phone {
+  .app-shell {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100dvh;
-    margin-inline: auto;
-    overflow: hidden;
+    min-height: 100dvh;
+    background: var(--color-surface);
   }
-  @media (min-width: 640px) {
-    body:has(.phone) {
-      display: grid;
-      min-height: 100dvh;
-      align-items: center;
-      background: #e2e8f1;
-    }
-    .phone {
-      width: 430px;
-      height: min(calc(100dvh - 24px), 820px);
-      border: 1px solid var(--color-line);
-      border-radius: 24px;
-      box-shadow: var(--shadow-card);
+  @media (max-width: 767px) {
+    .app-shell-locked {
+      height: 100dvh;
+      overflow: hidden;
     }
   }
 }

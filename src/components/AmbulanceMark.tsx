@@ -4,10 +4,10 @@ export function AmbulanceMark({ size = 40 }: { size?: number }) {
   return (
     <span
       aria-hidden
-      className="grid shrink-0 place-items-center rounded-card bg-primary text-white"
+      className="grid shrink-0 place-items-center rounded-xl bg-primary text-white shadow-xs"
       style={{ width: size, height: size }}
     >
-      <Ambulance size={size * 0.62} />
+      <Ambulance size={Math.round(size * 0.58)} />
     </span>
   );
 }

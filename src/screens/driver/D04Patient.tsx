@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { Field } from '../../components/Field';
@@ -41,43 +42,51 @@ export default function D04Patient() {
 
   return (
     <PhoneShell title={t('patient.title')} back="/driver">
-      <form onSubmit={save} noValidate className="flex flex-1 flex-col gap-3 p-4">
-        <p className="text-muted">{t('patient.optional')}</p>
-        <Field label={t('patient.name')} value={name} onChange={(e) => setName(e.target.value)} />
-        <Field
-          label={t('patient.age')}
-          inputMode="numeric"
-          value={age}
-          onChange={(e) => setAge(e.target.value.replace(/\D/g, '').slice(0, 3))}
-        />
-        <Field label={t('patient.note')} maxLength={80} value={note} onChange={(e) => setNote(e.target.value)} />
-        {!request.forSelf && (
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col p-4 sm:py-6">
+        <form
+          onSubmit={save}
+          noValidate
+          className="flex flex-1 flex-col gap-4 rounded-[14px] border border-line bg-white p-4 shadow-card sm:flex-none sm:p-6"
+        >
+          <Banner tone="info">{t('patient.optional')}</Banner>
+          <Field label={t('patient.name')} value={name} onChange={(e) => setName(e.target.value)} />
           <Field
-            label={t('patient.family')}
-            type="tel"
+            label={t('patient.age')}
             inputMode="numeric"
-            value={family}
-            error={familyError ? t('auth.errPhone') : undefined}
-            onChange={(e) => {
-              setFamily(e.target.value);
-              setFamilyError(false);
-            }}
+            value={age}
+            onChange={(e) => setAge(e.target.value.replace(/\D/g, '').slice(0, 3))}
           />
-        )}
-        <div className="mt-auto flex flex-col gap-2">
-          <Button type="submit" size="lg">
-            {t('patient.save')}
-          </Button>
-          <Button variant="secondary" onClick={() => navigate('/driver')}>
-            {t('patient.skip')}
-          </Button>
-          {request.status === 'reached_patient' && (
-            <Button variant="dangerOutline" onClick={() => setAsking(true)}>
-              {t('patient.notFound')}
-            </Button>
+          <Field label={t('patient.note')} maxLength={80} value={note} onChange={(e) => setNote(e.target.value)} />
+          {!request.forSelf && (
+            <Field
+              label={t('patient.family')}
+              type="tel"
+              inputMode="numeric"
+              value={family}
+              error={familyError ? t('auth.errPhone') : undefined}
+              onChange={(e) => {
+                setFamily(e.target.value);
+                setFamilyError(false);
+              }}
+            />
           )}
-        </div>
-      </form>
+          <div className="mt-auto flex flex-col gap-2.5 pt-2">
+            <Button type="submit" size="lg">
+              {t('patient.save')}
+            </Button>
+            <Button variant="secondary" onClick={() => navigate('/driver')}>
+              {t('patient.skip')}
+            </Button>
+            {request.status === 'reached_patient' && (
+              <div className="border-t border-line pt-2.5">
+                <Button variant="dangerOutline" onClick={() => setAsking(true)}>
+                  {t('patient.notFound')}
+                </Button>
+              </div>
+            )}
+          </div>
+        </form>
+      </div>
 
       {asking && (
         <Dialog title={t('patient.notFoundTitle')} body={t('patient.notFoundBody')} onDismiss={() => setAsking(false)}>

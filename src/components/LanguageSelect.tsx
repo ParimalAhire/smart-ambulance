@@ -1,7 +1,7 @@
 import { LANGS, useT } from '../i18n';
 import { useUi, type Lang } from '../store/ui';
 
-export function LanguageSelect() {
+export function LanguageSelect({ className = '' }: { className?: string }) {
   const t = useT();
   const { lang, setLang } = useUi();
   return (
@@ -9,7 +9,7 @@ export function LanguageSelect() {
       aria-label={t('common.language')}
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
-      className="min-h-12 rounded-card border-2 border-line bg-white px-2 font-semibold"
+      className={`min-h-12 shrink-0 rounded-[10px] border border-line bg-white px-2.5 text-sm font-semibold text-ink hover:border-primary/50 ${className}`}
     >
       {LANGS.map((l) => (
         <option key={l} value={l}>

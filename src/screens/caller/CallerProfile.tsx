@@ -17,30 +17,31 @@ export default function CallerProfile() {
     ['auth.emergency', formatPhone(caller.emergencyContact)],
   ];
 
-  return (
-    <PhoneShell
-      title={t('profile.title')}
-      nav="caller"
-      footer={
-        <Button
-          variant="secondary"
-          onClick={() => {
-            run(signOutCaller);
-            navigate('/caller/welcome');
-          }}
-        >
-          {t('profile.signOut')}
-        </Button>
-      }
+  const signOutButton = (
+    <Button
+      variant="secondary"
+      onClick={() => {
+        run(signOutCaller);
+        navigate('/caller/welcome');
+      }}
     >
-      <dl className="m-4 divide-y divide-line rounded-card bg-white shadow-card">
-        {rows.map(([label, value]) => (
-          <div key={label} className="p-4">
-            <dt className="text-muted">{t(label)}</dt>
-            <dd className="text-xl font-semibold">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {t('profile.signOut')}
+    </Button>
+  );
+
+  return (
+    <PhoneShell title={t('profile.title')} nav="caller" footer={signOutButton} hideDesktopFooter>
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 p-4 sm:py-6">
+        <dl className="divide-y divide-line rounded-[14px] border border-line bg-white shadow-card">
+          {rows.map(([label, value]) => (
+            <div key={label} className="p-4">
+              <dt className="text-sm font-semibold text-muted">{t(label)}</dt>
+              <dd className="mt-0.5 text-lg font-semibold text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="hidden md:block">{signOutButton}</div>
+      </div>
     </PhoneShell>
   );
 }

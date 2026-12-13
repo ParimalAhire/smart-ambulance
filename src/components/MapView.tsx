@@ -103,7 +103,7 @@ export function MapView({ markers, route, onPick, zoom = 15, topInset = 36, clas
     line.current = route
       ? L.polyline(
           route.map((p) => [p.lat, p.lng]),
-          { color: '#1f5fbf', weight: 5, opacity: 0.7, dashArray: '2 10' },
+          { color: '#1d4ed8', weight: 4.5, opacity: 0.78, dashArray: '4 8' },
         ).addTo(instance)
       : null;
 
