@@ -29,7 +29,7 @@ export default function W04Logs() {
 
   const requests = [...new Set(audit.flatMap((e) => (e.requestId ? [e.requestId] : [])))].sort((a, b) => a - b);
   const actions = [...new Set(audit.map((e) => e.action))];
-  const time = new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: 'medium', timeStyle: 'medium', numberingSystem: 'latn' });
+  const time = new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23', numberingSystem: 'latn' });
   const control = 'min-h-12 rounded-card border-2 border-line bg-white px-3';
 
   const select = (key: 'request' | 'actor' | 'action', label: string, options: [string, string][]) => (
