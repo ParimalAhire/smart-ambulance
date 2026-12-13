@@ -117,8 +117,8 @@ export default function D03Trip() {
         )
       }
     >
-      <MapView className="h-[34%] min-h-40 shrink-0" markers={markers} route={[position, destination]} />
-      <div className="flex flex-col gap-3 bg-white px-4 py-3">
+      <MapView className="h-[34%] min-h-40 shrink-0 short:h-28 short:min-h-28" markers={markers} route={[position, destination]} />
+      <div className="flex flex-col gap-3 bg-white px-4 py-3 short:gap-2 short:py-2">
         {offlineBanner}
         {reply === 'declined' && toHospital && (
           <Banner

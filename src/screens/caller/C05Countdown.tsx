@@ -48,7 +48,7 @@ export default function C05Countdown() {
   const offline = seconds === 0 && !online;
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[390px] flex-col bg-white px-4 sm:border-x sm:border-line sm:shadow-card">
+    <div className="phone bg-white px-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
         <h1 className="text-2xl font-bold">{t('countdown.title')}</h1>
         <p className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-xl font-semibold">

@@ -18,7 +18,7 @@ export default function F01Tracking() {
   const view = familyView(data, token, now);
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[390px] flex-col bg-surface sm:border-x sm:border-line sm:shadow-card">
+    <div className="phone bg-surface">
       <header className="flex shrink-0 items-center gap-2 border-b border-line bg-white px-3 py-2">
         <AmbulanceMark />
         <h1 className="min-w-0 flex-1 text-lg leading-tight font-bold">{t('family.title')}</h1>

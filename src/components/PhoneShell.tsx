@@ -31,7 +31,7 @@ type Props = {
 export function PhoneShell({ title, children, footer, nav, back }: Props) {
   const t = useT();
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[390px] flex-col bg-surface sm:border-x sm:border-line sm:shadow-card">
+    <div className="phone bg-surface">
       <header className="flex shrink-0 items-center gap-2 border-b border-line bg-white px-3 py-2">
         {back ? (
           <Link to={back} aria-label={t('common.back')} className="grid size-12 shrink-0 place-items-center">

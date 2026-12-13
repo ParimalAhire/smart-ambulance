@@ -47,7 +47,7 @@ export default function C04TypeLocation() {
         </Button>
       }
     >
-      <div className="flex flex-1 flex-col gap-3 px-4 pt-3">
+      <div className="flex flex-1 flex-col gap-3 px-4 pt-3 short:gap-2 short:pt-2">
         <div role="group" aria-label={t('request.forWho')} className="grid shrink-0 grid-cols-2 rounded-card border-2 border-line bg-white p-1">
           {[true, false].map((self) => (
             <button
@@ -77,7 +77,7 @@ export default function C04TypeLocation() {
           />
         )}
 
-        <div className="relative min-h-48 flex-1 shrink-0 overflow-hidden rounded-card border border-line">
+        <div className="relative min-h-48 short:min-h-36 flex-1 shrink-0 overflow-hidden rounded-card border border-line">
           <MapView
             className="h-full"
             zoom={16}
@@ -99,11 +99,11 @@ export default function C04TypeLocation() {
                 </button>
               ))}
         </div>
-        <p className={location ? 'text-sm text-muted' : 'font-semibold text-warning'} role={location ? undefined : 'alert'}>
+        <p className={location ? 'text-sm text-muted short:hidden' : 'font-semibold text-warning'} role={location ? undefined : 'alert'}>
           {t(location ? 'request.adjustPin' : 'request.noLocation')}
         </p>
 
-        <h2 className="text-xl font-bold">{t('request.what')}</h2>
+        <h2 className="text-xl font-bold short:text-base">{t('request.what')}</h2>
         <div className="grid shrink-0 grid-cols-2 gap-2">
           {EMERGENCY_TYPES.map((type) => {
             const Icon = TYPE_ICONS[type];
@@ -113,7 +113,7 @@ export default function C04TypeLocation() {
                 selected={draft.type === type}
                 disabled={!location}
                 icon={<Icon aria-hidden size={24} className="shrink-0" />}
-                className={type === 'other' ? 'col-span-2 justify-center' : ''}
+                className={`short:min-h-12 ${type === 'other' ? 'col-span-2 justify-center' : ''}`}
                 onClick={() => send(type)}
               >
                 {t(`type.${type}`)}

@@ -13,7 +13,7 @@ export default function C01Welcome() {
   const navigate = useNavigate();
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[390px] flex-col overflow-y-auto bg-surface px-4 sm:border-x sm:border-line sm:shadow-card">
+    <div className="phone overflow-y-auto bg-surface px-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6 text-center">
         <AmbulanceMark size={96} />
         <h1 className="mt-2 text-3xl font-bold">{t('app.name')}</h1>

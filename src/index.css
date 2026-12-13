@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Laptop windows and small phones: tighter spacing keeps the main actions in view. */
+@custom-variant short (@media (max-height: 720px));
+
 @theme {
   --color-emergency: #b3261e;
   --color-emergency-dark: #8f1d17;
@@ -64,4 +67,31 @@
 }
 dialog::backdrop {
   background: rgb(11 37 69 / 0.55);
+}
+
+/* Phone screens fill a real phone. On a larger screen they sit in a phone-shaped frame. */
+@layer components {
+  .phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  @media (min-width: 640px) {
+    body:has(.phone) {
+      display: grid;
+      min-height: 100dvh;
+      align-items: center;
+      background: #e2e8f1;
+    }
+    .phone {
+      width: 430px;
+      height: min(calc(100dvh - 24px), 820px);
+      border: 1px solid var(--color-line);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+  }
 }

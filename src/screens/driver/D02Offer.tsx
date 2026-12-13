@@ -40,7 +40,7 @@ export default function D02Offer({ offer, ambulance }: { offer: Offer; ambulance
     navigate('/driver');
   }
 
-  const shell = 'mx-auto flex h-dvh w-full max-w-[390px] flex-col bg-white px-4 sm:border-x sm:border-line sm:shadow-card';
+  const shell = 'phone bg-white px-4';
 
   if (expired)
     return (

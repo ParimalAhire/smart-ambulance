@@ -96,7 +96,7 @@ export default function C06Tracking() {
 
   return (
     <PhoneShell title={t('track.title')} nav="caller">
-      <div className="relative h-[34%] min-h-44 shrink-0">
+      <div className="relative h-[34%] min-h-44 shrink-0 short:h-36 short:min-h-36">
         <MapView className="h-full" topInset={84} markers={markers} route={position ? [position, destination] : undefined} />
         {/* The notification sits over the map, so the sheet keeps its place. */}
         {assigned && notice && notice.id > seenNotice && (
@@ -121,7 +121,7 @@ export default function C06Tracking() {
         )}
       </div>
 
-      <div className="relative flex flex-1 flex-col gap-3 rounded-t-2xl bg-white px-4 py-3 shadow-card">
+      <div className="relative flex flex-1 flex-col gap-3 rounded-t-2xl bg-white px-4 py-3 shadow-card short:gap-2 short:py-2">
         {!online && (
           <Banner tone="offline" action={<CallButton />}>
             {t('offline.message')}
@@ -145,7 +145,7 @@ export default function C06Tracking() {
         {request.status === 'reached_patient' ? (
           <p className="text-center text-2xl font-bold">{t('track.arrived')}</p>
         ) : eta !== null ? (
-          <p className="text-center">
+          <p className="text-center short:flex short:items-baseline short:justify-center short:gap-2">
             {eta > 0 ? (
               <>
                 <span className="block text-muted">{t(toHospital ? 'track.etaHospital' : 'track.eta')}</span>
@@ -161,7 +161,7 @@ export default function C06Tracking() {
 
         {assigned && (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-card bg-surface px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-card bg-surface px-3 py-2 short:py-0.5">
               <p>
                 <span className="block text-sm text-muted">{t('track.vehicle')}</span>
                 <span className="text-xl font-bold whitespace-nowrap">{assigned.vehicle}</span>
