@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { DispatcherShell } from './components/DispatcherShell';
 import { HospitalShell } from './components/HospitalShell';
-import { PhoneShell } from './components/PhoneShell';
 import { useT } from './i18n';
 import C01Welcome from './screens/caller/C01Welcome';
 import C02SignIn from './screens/caller/C02SignIn';
@@ -13,6 +12,11 @@ import C06Tracking from './screens/caller/C06Tracking';
 import CallerProfile from './screens/caller/CallerProfile';
 import RequireCaller from './screens/caller/RequireCaller';
 import DemoMenu from './screens/DemoMenu';
+import D01Availability from './screens/driver/D01Availability';
+import D03Trip from './screens/driver/D03Trip';
+import D04Patient from './screens/driver/D04Patient';
+import D05Hospital from './screens/driver/D05Hospital';
+import DriverApp from './screens/driver/DriverApp';
 import F01Tracking from './screens/family/F01Tracking';
 import NotBuilt from './screens/NotBuilt';
 import { clockStep, useApp } from './store/store';
@@ -22,6 +26,12 @@ export default function App() {
   const t = useT();
   const lang = useUi((s) => s.lang);
   const run = useApp((s) => s.run);
+  const epoch = useApp((s) => s.data.epoch);
+  const { epoch: seenEpoch, forget } = useUi();
+
+  useEffect(() => {
+    if (epoch !== seenEpoch) forget(epoch);
+  }, [epoch, seenEpoch, forget]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -50,14 +60,12 @@ export default function App() {
 
         <Route path="/track/:token" element={<F01Tracking />} />
 
-        <Route
-          path="/driver/*"
-          element={
-            <PhoneShell title={t('menu.driver')} nav="driver">
-              <NotBuilt />
-            </PhoneShell>
-          }
-        />
+        <Route path="/driver" element={<DriverApp />}>
+          <Route index element={<D03Trip />} />
+          <Route path="availability" element={<D01Availability />} />
+          <Route path="patient" element={<D04Patient />} />
+          <Route path="hospital" element={<D05Hospital />} />
+        </Route>
         <Route
           path="/dispatcher/*"
           element={

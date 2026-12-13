@@ -4,9 +4,10 @@ import { config } from '../config';
 import { seed } from '../data/seed';
 import { autopilot } from '../domain/autopilot';
 import { context, tick, type Ctx } from '../domain/engine';
+import { expire } from '../domain/staff';
 import type { AppData } from '../domain/types';
 
-const KEY = 'smart-ambulance/data/v1';
+const KEY = 'smart-ambulance/data/v2';
 
 let cache: { raw: string; data: AppData } | null = null;
 
@@ -52,7 +53,7 @@ export const useApp = create<Store>((set, get) => ({
   reset: () => set({ data: save(seed(Date.now())) }),
 }));
 
-export const clockStep: Action = (data, ctx) => autopilot(tick(data, ctx), ctx);
+export const clockStep: Action = (data, ctx) => autopilot(expire(tick(data, ctx), ctx), ctx);
 
 window.addEventListener('storage', (event) => {
   if (event.key === KEY) useApp.setState({ data: load() });

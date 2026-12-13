@@ -44,7 +44,7 @@ const putAmbulance = (data: AppData, id: string, change: Partial<Ambulance>): Ap
   ambulances: data.ambulances.map((a) => (a.id === id ? { ...a, ...change } : a)),
 });
 
-function log(data: AppData, ctx: Ctx, actor: Actor, action: string, requestId?: number, reason?: string): AppData {
+export function log(data: AppData, ctx: Ctx, actor: Actor, action: string, requestId?: number, reason?: string): AppData {
   return {
     ...data,
     nextId: data.nextId + 1,
@@ -52,7 +52,7 @@ function log(data: AppData, ctx: Ctx, actor: Actor, action: string, requestId?: 
   };
 }
 
-function alertDispatcher(data: AppData, ctx: Ctx, requestId: number, kind: DispatcherAlertKind): AppData {
+export function alertDispatcher(data: AppData, ctx: Ctx, requestId: number, kind: DispatcherAlertKind): AppData {
   if (data.dispatcherAlerts.some((a) => a.requestId === requestId && a.kind === kind && !a.resolved)) return data;
   return {
     ...data,
@@ -409,7 +409,8 @@ export function reportBreakdown(data: AppData, ctx: Ctx, id: number, actor: Acto
   const ambulanceId = request.ambulanceId;
   let next = requeue(data, ctx, id, actor, 'withdrawn');
   next = putAmbulance(next, ambulanceId, { available: false });
-  return offerNext(next, ctx, id);
+  next = log(next, ctx, actor, 'breakdown', id);
+  return offerNext(alertDispatcher(next, ctx, id, 'breakdown'), ctx, id);
 }
 
 // ---------- clock ----------

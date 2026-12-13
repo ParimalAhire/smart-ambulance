@@ -1,6 +1,7 @@
 // State that belongs to one tab only: language and the request being prepared.
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { DriverStep } from '../domain/driver';
 import type { EmergencyType, LatLng } from '../domain/types';
 
 export type Lang = 'en' | 'hi' | 'mr';
@@ -16,6 +17,15 @@ type Ui = {
   lang: Lang;
   draft: Draft | null;
   seenNotice: number;
+  /** Driver updates made without a network, waiting to be sent. */
+  outbox: DriverStep[];
+  sound: boolean;
+  seenOffer: number;
+  epoch: number;
+  setSeenOffer: (id: number) => void;
+  forget: (epoch: number) => void;
+  setOutbox: (outbox: DriverStep[]) => void;
+  setSound: (sound: boolean) => void;
   setLang: (lang: Lang) => void;
   setDraft: (draft: Draft | null) => void;
   setSeenNotice: (id: number) => void;
@@ -30,6 +40,14 @@ export const useUi = create<Ui>()(
       lang: savedLang(),
       draft: null,
       seenNotice: 0,
+      outbox: [],
+      sound: true,
+      seenOffer: 0,
+      epoch: 0,
+      setSeenOffer: (seenOffer) => set({ seenOffer }),
+      forget: (epoch) => set({ epoch, draft: null, outbox: [], seenNotice: 0, seenOffer: 0 }),
+      setOutbox: (outbox) => set({ outbox }),
+      setSound: (sound) => set({ sound }),
       setLang: (lang) => {
         localStorage.setItem(LANG_KEY, lang);
         set({ lang });

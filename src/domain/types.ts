@@ -120,7 +120,9 @@ export type DispatcherAlertKind =
   | 'no_hospital'
   | 'hospital_declined'
   | 'hospital_no_reply'
-  | 'message_failed';
+  | 'message_failed'
+  | 'breakdown'
+  | 'offline_updates';
 
 export type DispatcherAlert = {
   id: number;
@@ -149,6 +151,8 @@ export type Sessions = {
 };
 
 export type AppData = {
+  /** Changes on every reset. */
+  epoch: number;
   nextId: number;
   nextRequestId: number;
   callers: User[];

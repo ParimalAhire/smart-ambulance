@@ -42,7 +42,14 @@ export function autopilot(data: AppData, ctx: Ctx): AppData {
     else if (request.status === 'picked_up' && waited >= AUTO.chooseAfterMs) {
       const [best] = suggestHospitals(next.hospitals, request);
       if (best) next = confirmHospital(next, ctx, id, best.id, actor);
-    } else if (request.status === 'going_to_hospital' && arrived) next = handOver(next, ctx, id, actor);
+    } else if (request.status === 'going_to_hospital') {
+      // A declined hospital is replaced by the next suitable one.
+      const [best] = request.declinedHospitals.includes(request.hospitalId!)
+        ? suggestHospitals(next.hospitals, request)
+        : [];
+      if (best) next = confirmHospital(next, ctx, id, best.id, actor);
+      else if (arrived) next = handOver(next, ctx, id, actor);
+    }
   }
 
   for (const alert of next.hospitalAlerts) {

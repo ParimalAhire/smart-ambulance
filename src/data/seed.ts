@@ -86,6 +86,7 @@ export function seed(now: number): AppData {
   ];
 
   return {
+    epoch: now,
     nextId: 100,
     nextRequestId: 4,
     callers: [{ nameKey: 'name.asha', phone: '9000000001', emergencyContact: '9000000005' }],

@@ -11,7 +11,7 @@ import { useUi } from '../store/ui';
 
 const ROLES: { to: string; label: MessageKey; hint: MessageKey; icon: LucideIcon; ready: boolean }[] = [
   { to: '/caller/welcome', label: 'menu.caller', hint: 'menu.callerHint', icon: Phone, ready: true },
-  { to: '/driver', label: 'menu.driver', hint: 'menu.driverHint', icon: Ambulance, ready: false },
+  { to: '/driver', label: 'menu.driver', hint: 'menu.driverHint', icon: Ambulance, ready: true },
   { to: '/dispatcher', label: 'menu.dispatcher', hint: 'menu.dispatcherHint', icon: LayoutDashboard, ready: false },
   { to: '/hospital', label: 'menu.hospital', hint: 'menu.hospitalHint', icon: Hospital, ready: false },
 ];
