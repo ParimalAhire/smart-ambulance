@@ -50,13 +50,13 @@ export default function W01Command() {
     ['cmd.free', data.ambulances.filter((a) => a.available && a.lockedBy === null).length],
   ];
 
-  // The number on the map matches the queue row. After pickup it moves with the ambulance.
+  // One number per request, the same in the queue, map, alerts and detail panel. After pickup it moves with the ambulance.
   const markers: Marker[] = [];
   const numbered = new Map<string, number>();
-  queue.forEach((r, i) => {
+  queue.forEach((r) => {
     if (isBeforePickup(r.status))
-      markers.push({ id: `r${r.id}`, kind: 'pickup', position: r.location, number: i + 1, label: t('detail.request', { n: r.id }) });
-    else if (r.ambulanceId) numbered.set(r.ambulanceId, i + 1);
+      markers.push({ id: `r${r.id}`, kind: 'pickup', position: r.location, number: r.id, label: t('detail.request', { n: r.id }) });
+    else if (r.ambulanceId) numbered.set(r.ambulanceId, r.id);
   });
   for (const a of data.ambulances) {
     const request = queue.find((r) => r.ambulanceId === a.id);
@@ -136,7 +136,7 @@ export default function W01Command() {
                 </tr>
               </thead>
               <tbody>
-                {queue.map((request, i) => {
+                {queue.map((request) => {
                   const TypeIcon = TYPE_ICONS[request.type];
                   const { icon: StatusIcon, label, tone } = STATUS_DISPLAY[request.status];
                   const ambulance = data.ambulances.find((a) => a.id === request.ambulanceId);
@@ -152,7 +152,7 @@ export default function W01Command() {
                           aria-label={t('detail.request', { n: request.id })}
                           className="grid size-8 place-items-center rounded-full bg-ink font-bold text-white"
                         >
-                          {i + 1}
+                          {request.id}
                         </Link>
                       </td>
                       <td className="px-3 py-3 font-semibold">
